@@ -5,7 +5,8 @@ import {
   ratingLabels,
   calculateScores,
 } from "./data/questions";
-import { getTopCareers } from "./data/careers";
+import { getTopCareers, careers } from "./data/careers";
+import { careerDetails } from "./data/careerDetails";
 
 // ---------- Text (English + Marathi) ----------
 const ui = {
@@ -22,6 +23,15 @@ const ui = {
     profileTitle: "Your Profile",
     retake: "Retake test",
     home: "Home",
+    viewDetails: "View details →",
+    backResults: "← Back to results",
+    aboutTitle: "About this career",
+    skillsTitle: "Key skills",
+    roadmapTitle: "Your roadmap",
+    examsTitle: "Exams & entry",
+    salaryTitle: "Approx. starting salary",
+    disclaimer:
+      "Salary figures are rough estimates. Exams and rules can change, so please confirm on the official websites.",
     reason: (a, b) =>
       `Why: You are strong in ${a.name} (${a.value}%) and ${b.name} (${b.value}%).`,
   },
@@ -38,6 +48,15 @@ const ui = {
     profileTitle: "तुमची प्रोफाइल",
     retake: "टेस्ट पुन्हा द्या",
     home: "होम",
+    viewDetails: "सविस्तर माहिती →",
+    backResults: "← निकालाकडे परत",
+    aboutTitle: "या करिअरबद्दल",
+    skillsTitle: "महत्त्वाची कौशल्ये",
+    roadmapTitle: "तुमचा रोडमॅप",
+    examsTitle: "परीक्षा आणि प्रवेश",
+    salaryTitle: "सुरुवातीचा अंदाजे पगार",
+    disclaimer:
+      "पगाराचे आकडे अंदाजे आहेत. परीक्षा आणि नियम बदलू शकतात, म्हणून अधिकृत वेबसाइटवर खात्री करा.",
     reason: (a, b) =>
       `कारण: ${a.name} (${a.value}%) आणि ${b.name} (${b.value}%) मध्ये तुम्ही मजबूत आहात.`,
   },
@@ -172,7 +191,7 @@ export function Test({ lang, onFinish, onExit }) {
 }
 
 // ---------- RESULT PAGE ----------
-export function Result({ lang, scores, onRetake, onHome }) {
+export function Result({ lang, scores, onRetake, onHome, onViewCareer }) {
   const t = ui[lang];
   const top = getTopCareers(scores, 3);
   const medals = ["🥇", "🥈", "🥉"];
@@ -200,9 +219,9 @@ export function Result({ lang, scores, onRetake, onHome }) {
           <div className="career-top">
             <div>
               <h3 className="career-name">
-                {medals[i]} {c.name}
+                {medals[i]} {lang === "mr" ? c.nameMr : c.name}
               </h3>
-              <span className="career-field">{c.field}</span>
+              <span className="career-field">{lang === "mr" ? c.fieldMr : c.field}</span>
             </div>
             <div className="career-percent gradient-text">
               {c.match}% <small style={{ fontSize: "0.9rem" }}>{t.match}</small>
@@ -212,6 +231,9 @@ export function Result({ lang, scores, onRetake, onHome }) {
             <div className="match-fill" style={{ width: c.match + "%" }} />
           </div>
           <p className="career-reason">{reasonFor(c)}</p>
+          <button className="detail-btn" onClick={() => onViewCareer(c.id)}>
+            {t.viewDetails}
+          </button>
         </div>
       ))}
 
@@ -234,6 +256,77 @@ export function Result({ lang, scores, onRetake, onHome }) {
         </button>
         <button className="btn-secondary" onClick={onHome}>
           {t.home}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ---------- CAREER DETAIL PAGE ----------
+export function CareerDetail({ lang, careerId, onBack }) {
+  const t = ui[lang];
+  const career = careers.find((c) => c.id === careerId);
+  const d = careerDetails[careerId];
+  if (!career || !d) return null;
+
+  return (
+    <div className="detail-wrap">
+      <button className="btn-secondary" onClick={onBack}>
+        {t.backResults}
+      </button>
+
+      <div className="detail-head">
+        <span className="career-field">{lang === "mr" ? career.fieldMr : career.field}</span>
+        <h2>
+          <span className="gradient-text">{lang === "mr" ? career.nameMr : career.name}</span>
+        </h2>
+      </div>
+
+      <div className="detail-box">
+        <h3>{t.aboutTitle}</h3>
+        <p>{d.about[lang]}</p>
+      </div>
+
+      <div className="detail-box">
+        <h3>{t.skillsTitle}</h3>
+        <div className="chips">
+          {d.skills[lang].map((s) => (
+            <span className="chip" key={s}>{s}</span>
+          ))}
+        </div>
+      </div>
+
+      <div className="detail-box">
+        <h3>{t.roadmapTitle}</h3>
+        <div className="timeline">
+          {d.roadmap[lang].map((step, i) => (
+            <div className="timeline-item" key={i}>
+              <div className="timeline-num">{i + 1}</div>
+              <p>{step}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="detail-box">
+        <h3>{t.examsTitle}</h3>
+        <div className="chips">
+          {d.exams[lang].map((e) => (
+            <span className="chip chip-exam" key={e}>{e}</span>
+          ))}
+        </div>
+      </div>
+
+      <div className="detail-box">
+        <h3>{t.salaryTitle}</h3>
+        <p className="salary-text">{d.salary[lang]}</p>
+      </div>
+
+      <p className="disclaimer">{t.disclaimer}</p>
+
+      <div className="result-actions">
+        <button className="btn-secondary" onClick={onBack}>
+          {t.backResults}
         </button>
       </div>
     </div>

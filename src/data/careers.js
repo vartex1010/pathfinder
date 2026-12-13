@@ -8,82 +8,114 @@ export const careers = [
     id: "software-engineer",
     name: "Software Engineer / Developer",
     field: "IT & Technology",
+    nameMr: "सॉफ्टवेअर इंजिनिअर / डेव्हलपर",
+    fieldMr: "आयटी आणि तंत्रज्ञान",
     weights: { I: 3, R: 1, C: 1, logical: 3, numerical: 2, technical: 3 },
   },
   {
     id: "data-analyst",
     name: "Data Analyst / Data Scientist",
     field: "IT & Technology",
+    nameMr: "डेटा ॲनालिस्ट / डेटा सायंटिस्ट",
+    fieldMr: "आयटी आणि तंत्रज्ञान",
     weights: { I: 3, C: 2, logical: 3, numerical: 3, technical: 2 },
   },
   {
     id: "mechanical-engineer",
     name: "Mechanical / Civil Engineer",
     field: "Engineering",
+    nameMr: "मेकॅनिकल / सिव्हिल इंजिनिअर",
+    fieldMr: "अभियांत्रिकी",
     weights: { R: 3, I: 2, logical: 2, numerical: 3, technical: 3 },
   },
   {
     id: "doctor",
     name: "Doctor / Medical Professional",
     field: "Medical & Health",
+    nameMr: "डॉक्टर / वैद्यकीय व्यावसायिक",
+    fieldMr: "वैद्यकीय आणि आरोग्य",
     weights: { I: 3, S: 3, logical: 2, verbal: 2, numerical: 1 },
   },
   {
     id: "teacher",
     name: "Teacher / Professor",
     field: "Education",
+    nameMr: "शिक्षक / प्राध्यापक",
+    fieldMr: "शिक्षण",
     weights: { S: 3, A: 1, verbal: 3, logical: 1 },
   },
   {
     id: "ca-accountant",
     name: "CA / Accountant",
     field: "Commerce & Finance",
+    nameMr: "सीए / अकाउंटंट",
+    fieldMr: "वाणिज्य आणि वित्त",
     weights: { C: 3, E: 1, numerical: 3, logical: 2, verbal: 1 },
   },
   {
     id: "business-manager",
     name: "Business / Entrepreneur / Manager",
     field: "Business",
+    nameMr: "व्यवसाय / उद्योजक / मॅनेजर",
+    fieldMr: "व्यवसाय",
     weights: { E: 3, S: 2, verbal: 3, logical: 2, numerical: 1 },
   },
   {
     id: "designer",
     name: "Graphic / UI-UX / Fashion Designer",
     field: "Arts & Design",
+    nameMr: "ग्राफिक / UI-UX / फॅशन डिझायनर",
+    fieldMr: "कला आणि डिझाइन",
     weights: { A: 3, I: 1, E: 1, verbal: 1, technical: 2 },
   },
   {
     id: "lawyer",
     name: "Lawyer / Civil Services (IAS, MPSC)",
     field: "Law & Government",
+    nameMr: "वकील / नागरी सेवा (IAS, MPSC)",
+    fieldMr: "कायदा आणि शासकीय सेवा",
     weights: { E: 2, S: 2, I: 1, verbal: 3, logical: 3 },
   },
   {
     id: "defence",
     name: "Defence / Police / Armed Forces",
     field: "Defence & Security",
+    nameMr: "संरक्षण / पोलीस / सशस्त्र दले",
+    fieldMr: "संरक्षण आणि सुरक्षा",
     weights: { R: 3, E: 2, S: 1, logical: 1, technical: 1 },
   },
   {
     id: "agriculture",
     name: "Agriculture / Agri-Business",
     field: "Agriculture",
+    nameMr: "शेती / कृषी-व्यवसाय",
+    fieldMr: "शेती",
     weights: { R: 3, I: 2, E: 1, technical: 2, numerical: 1 },
   },
   {
     id: "journalist",
     name: "Journalist / Content Creator / Writer",
     field: "Media & Communication",
+    nameMr: "पत्रकार / कंटेंट क्रिएटर / लेखक",
+    fieldMr: "माध्यम आणि संवाद",
     weights: { A: 3, S: 1, E: 1, verbal: 3, logical: 1 },
   },
 ];
 
 // Matching logic: returns 0-100 % match for one career
+// Interest scores (R I A S E C) start at 20 (lowest possible rating),
+// so we stretch them to a true 0-100 scale before matching.
+const INTEREST_KEYS = ["R", "I", "A", "S", "E", "C"];
+
 export function matchScore(userScores, career) {
   let total = 0;
   let maxTotal = 0;
   for (const key in career.weights) {
-    total += (userScores[key] ?? 0) * career.weights[key];
+    let value = userScores[key] ?? 0;
+    if (INTEREST_KEYS.includes(key)) {
+      value = Math.max(0, ((value - 20) / 80) * 100);
+    }
+    total += value * career.weights[key];
     maxTotal += 100 * career.weights[key];
   }
   return Math.round((total / maxTotal) * 100);

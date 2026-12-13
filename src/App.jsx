@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Test, Result } from "./Test";
+import { Test, Result, CareerDetail } from "./Test";
 
 // All website text in English + Marathi
 const text = {
@@ -59,6 +59,7 @@ export default function App() {
   const [lang, setLang] = useState("en");
   const [page, setPage] = useState("home");
   const [scores, setScores] = useState(null);
+  const [careerId, setCareerId] = useState(null);
   const t = text[lang];
 
   const toggleLang = () => setLang(lang === "en" ? "mr" : "en");
@@ -128,7 +129,7 @@ export default function App() {
             window.scrollTo(0, 0);
           }}
         />
-      ) : (
+      ) : page === "result" ? (
         <Result
           lang={lang}
           scores={scores}
@@ -137,6 +138,20 @@ export default function App() {
             setPage("test");
           }}
           onHome={() => setPage("home")}
+          onViewCareer={(id) => {
+            setCareerId(id);
+            setPage("career");
+            window.scrollTo(0, 0);
+          }}
+        />
+      ) : (
+        <CareerDetail
+          lang={lang}
+          careerId={careerId}
+          onBack={() => {
+            setPage("result");
+            window.scrollTo(0, 0);
+          }}
         />
       )}
 

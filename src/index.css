@@ -490,3 +490,117 @@ body::before {
   .rating-btn .lbl { display: none; }
   .score-row { grid-template-columns: 100px 1fr 40px; }
 }
+
+/* ---------- Career detail page ---------- */
+.detail-btn {
+  margin-top: 16px;
+  background: transparent;
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.detail-btn:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+.detail-wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 10px 0 40px;
+}
+
+.detail-head {
+  margin: 28px 0 24px;
+}
+
+.detail-head h2 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin: 4px 0 0;
+  line-height: 1.2;
+}
+
+.detail-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 26px;
+  margin-bottom: 16px;
+}
+
+.detail-box h3 {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+}
+
+.detail-box p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  background: rgba(79, 140, 255, 0.12);
+  border: 1px solid rgba(79, 140, 255, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+
+.chip-exam {
+  background: rgba(155, 92, 255, 0.14);
+  border-color: rgba(155, 92, 255, 0.4);
+}
+
+.timeline-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-num {
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.timeline-item p {
+  color: var(--text);
+  padding-top: 3px;
+}
+
+.salary-text {
+  color: var(--text) !important;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.disclaimer {
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+  margin: 20px 0 0;
+}
