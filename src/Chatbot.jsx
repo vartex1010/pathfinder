@@ -109,7 +109,9 @@ export default function Chatbot({ lang }) {
   const [value, setValue] = useState("");
   const end = useRef(null);
 
-  useEffect(() => end.current?.scrollIntoView({ block: "nearest" }), [msgs, open]);
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: "nearest" });
+  }, [msgs, open]);
 
   const ask = (q) => {
     if (!q.trim()) return;
