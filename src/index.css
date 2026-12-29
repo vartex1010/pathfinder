@@ -604,3 +604,77 @@ body::before {
   text-align: center;
   margin: 20px 0 0;
 }
+
+/* ---------- Explore after 10th ---------- */
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-secondary.big {
+  padding: 16px 30px;
+  font-size: 1.02rem;
+  border-radius: 14px;
+}
+
+.explore-wrap {
+  padding: 10px 0 40px;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 16px 20px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  margin-bottom: 26px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--blue);
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+}
+
+.path-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.path-meta {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.path-link {
+  margin-top: 12px;
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.plain-list li {
+  margin-bottom: 6px;
+}

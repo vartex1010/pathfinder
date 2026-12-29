@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Test, Result, CareerDetail } from "./Test";
+import Explore from "./Explore";
 
 // All website text in English + Marathi
 const text = {
@@ -11,6 +12,7 @@ const text = {
     subtitle:
       "Take a free test, discover your interests and strengths, and get a personalised career roadmap, at any stage of your education.",
     cta: "Start Free Test",
+    explore: "Explore fields after 10th",
     featuresTitle: "Why PathFinder?",
     features: [
       { icon: "🎯", title: "Know Your Interests", desc: "A scientific interest test shows what you naturally enjoy." },
@@ -36,6 +38,7 @@ const text = {
     subtitle:
       "मोफत टेस्ट द्या, तुमच्या आवडी आणि क्षमता जाणून घ्या आणि शिक्षणाच्या कोणत्याही टप्प्यावर तुमचा खास करिअर रोडमॅप मिळवा.",
     cta: "मोफत टेस्ट सुरू करा",
+    explore: "10वी नंतरची क्षेत्रे पहा",
     featuresTitle: "PathFinder का?",
     features: [
       { icon: "🎯", title: "तुमच्या आवडी ओळखा", desc: "शास्त्रीय इंटरेस्ट टेस्टमधून तुम्हाला काय आवडते ते कळेल." },
@@ -86,9 +89,14 @@ export default function App() {
               <span className="gradient-text">{t.title2}</span>
             </h1>
             <p>{t.subtitle}</p>
-            <button className="cta" onClick={() => setPage("test")}>
-              {t.cta} →
-            </button>
+            <div className="hero-actions">
+              <button className="cta" onClick={() => setPage("test")}>
+                {t.cta} →
+              </button>
+              <button className="btn-secondary big" onClick={() => setPage("explore")}>
+                {t.explore}
+              </button>
+            </div>
           </section>
 
           {/* Features */}
@@ -126,6 +134,15 @@ export default function App() {
           onFinish={(s) => {
             setScores(s);
             setPage("result");
+            window.scrollTo(0, 0);
+          }}
+        />
+      ) : page === "explore" ? (
+        <Explore
+          lang={lang}
+          onBack={() => setPage("home")}
+          onStartTest={() => {
+            setPage("test");
             window.scrollTo(0, 0);
           }}
         />
