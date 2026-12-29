@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Test, Result, CareerDetail } from "./Test";
 import Explore from "./Explore";
+import Chatbot from "./Chatbot";
 
 // All website text in English + Marathi
 const text = {
@@ -173,6 +174,7 @@ export default function App() {
       )}
 
       <footer className="footer">{t.footer}</footer>
+      <Chatbot lang={lang} />
     </div>
   );
 }
