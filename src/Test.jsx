@@ -24,6 +24,9 @@ const ui = {
     retake: "Retake test",
     home: "Home",
     viewDetails: "View details →",
+    download: "Download result (PDF)",
+    printTitle: "PathFinder · Career Guidance Result",
+    printHint: "In the print window, choose \"Save as PDF\" as the printer.",
     backResults: "← Back to results",
     aboutTitle: "About this career",
     skillsTitle: "Key skills",
@@ -49,6 +52,9 @@ const ui = {
     retake: "टेस्ट पुन्हा द्या",
     home: "होम",
     viewDetails: "सविस्तर माहिती →",
+    download: "निकाल डाउनलोड करा (PDF)",
+    printTitle: "PathFinder · करिअर मार्गदर्शन निकाल",
+    printHint: "प्रिंट विंडोमध्ये प्रिंटर म्हणून \"Save as PDF\" निवडा.",
     backResults: "← निकालाकडे परत",
     aboutTitle: "या करिअरबद्दल",
     skillsTitle: "महत्त्वाची कौशल्ये",
@@ -207,6 +213,9 @@ export function Result({ lang, scores, onRetake, onHome, onViewCareer }) {
 
   return (
     <div className="result-wrap">
+      <div className="print-only">
+        {t.printTitle} · {new Date().toLocaleDateString()}
+      </div>
       <div className="result-head">
         <h2>
           <span className="gradient-text">{t.resultTitle}</span> 🎉
@@ -251,13 +260,17 @@ export function Result({ lang, scores, onRetake, onHome, onViewCareer }) {
       </div>
 
       <div className="result-actions">
-        <button className="cta" onClick={onRetake}>
+        <button className="cta" onClick={() => window.print()}>
+          📄 {t.download}
+        </button>
+        <button className="btn-secondary big" onClick={onRetake}>
           {t.retake}
         </button>
-        <button className="btn-secondary" onClick={onHome}>
+        <button className="btn-secondary big" onClick={onHome}>
           {t.home}
         </button>
       </div>
+      <p className="disclaimer">{t.printHint}</p>
     </div>
   );
 }

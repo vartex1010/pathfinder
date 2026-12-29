@@ -678,3 +678,73 @@ body::before {
 .plain-list li {
   margin-bottom: 6px;
 }
+
+/* ---------- Print / Save as PDF ---------- */
+.print-only {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  .nav,
+  .footer,
+  .result-actions,
+  .detail-btn,
+  .lang-btn,
+  .disclaimer {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #000;
+  }
+
+  .career-card,
+  .profile-box,
+  .detail-box {
+    background: #fff !important;
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    break-inside: avoid;
+  }
+
+  .gradient-text,
+  .career-percent,
+  .career-name {
+    background: none !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+  }
+
+  .career-reason,
+  .career-field,
+  .score-value,
+  .result-head p {
+    color: #333 !important;
+  }
+
+  .match-bar {
+    background: #ddd !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .match-fill {
+    background: #444 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
